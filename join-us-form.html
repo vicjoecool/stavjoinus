@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Join Us</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg-page:#0a0e1c;
+    --bg-card:#0e1730;
+    --border-card:#3d6b8a;
+    --border-input:#3a4a63;
+    --bg-input:#121b32;
+    --text-white:#f2f4f8;
+    --text-muted:#7c8aa3;
+    --accent-gold:#e0a458;
+    --btn-bg:#d9dadb;
+    --btn-text:#0e1730;
+    --error:#e07a5f;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    font-family:'Copperplate','Copperplate Gothic Light','Copperplate Gothic Bold','Cinzel',serif;
+    background:radial-gradient(ellipse at 80% 100%, #10203a 0%, var(--bg-page) 55%);
+    color:var(--text-white);
+    min-height:100vh;
+    padding:48px 24px 64px;
+  }
+  .wrap{max-width:760px;margin:0 auto;}
+  h1.hero{
+    font-size:56px;
+    font-weight:800;
+    letter-spacing:2px;
+    font-variant:small-caps;
+    margin:0 0 8px;
+    color:var(--text-white);
+  }
+  p.sub{
+    color:var(--accent-gold);
+    font-size:17px;
+    margin:0 0 32px;
+    font-weight:500;
+  }
+  .card{
+    background:var(--bg-card);
+    border:1px solid var(--border-card);
+    border-radius:16px;
+    padding:36px 40px 40px;
+  }
+  .card h2{
+    font-variant:small-caps;
+    font-weight:700;
+    font-size:26px;
+    letter-spacing:1px;
+    margin:0 0 28px;
+    color:var(--text-white);
+  }
+  label{
+    display:block;
+    font-variant:small-caps;
+    font-weight:600;
+    font-size:15px;
+    letter-spacing:0.5px;
+    margin-bottom:8px;
+    color:var(--text-white);
+  }
+  label .req{color:var(--accent-gold);}
+  .field{margin-bottom:24px;}
+  input[type=text], input[type=email], input[type=tel], textarea{
+    width:100%;
+    background:var(--bg-input);
+    border:1px solid var(--border-input);
+    border-radius:8px;
+    padding:14px 16px;
+    color:var(--text-white);
+    font-family:'Copperplate','Copperplate Gothic Light','Copperplate Gothic Bold','Cinzel',serif;
+    font-size:15px;
+    outline:none;
+    transition:border-color .15s ease;
+  }
+  input::placeholder, textarea::placeholder{color:var(--text-muted);}
+  input:focus, textarea:focus{border-color:var(--border-card);}
+  textarea{min-height:70px;resize:vertical;}
+  .hint{
+    font-size:12px;
+    color:var(--text-muted);
+    margin-top:6px;
+  }
+  .error-msg{
+    color:var(--error);
+    font-size:13px;
+    margin-top:6px;
+    display:none;
+  }
+  .field.invalid input{border-color:var(--error);}
+  .field.invalid .error-msg{display:block;}
+  button.submit{
+    width:100%;
+    background:var(--btn-bg);
+    color:var(--btn-text);
+    border:none;
+    border-radius:999px;
+    padding:16px;
+    font-family:'Copperplate','Copperplate Gothic Light','Copperplate Gothic Bold','Cinzel',serif;
+    font-weight:700;
+    font-size:15px;
+    font-variant:small-caps;
+    letter-spacing:1px;
+    cursor:pointer;
+    margin-top:12px;
+    transition:opacity .15s ease;
+  }
+  button.submit:hover{opacity:.9;}
+  button.submit:disabled{opacity:.6;cursor:not-allowed;}
+  .footnote{
+    text-align:center;
+    color:var(--text-muted);
+    font-size:11px;
+    letter-spacing:0.3px;
+    margin-top:14px;
+    font-variant:small-caps;
+  }
+  .success{
+    display:none;
+    text-align:center;
+    padding:20px;
+    color:var(--text-white);
+  }
+  .success h3{color:var(--accent-gold);font-variant:small-caps;font-size:22px;margin:0 0 8px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1 class="hero">Join Us</h1>
+  <p class="sub">Interested in joining or collaborating with us? Share your area of interest and we'll be in touch.</p>
+
+  <div class="card" id="formCard">
+    <h2>Connect With Us</h2>
+    <form id="joinForm" novalidate>
+      <div class="field" id="field-first">
+        <label>First Name<span class="req">*</span></label>
+        <input type="text" id="firstName" placeholder="Enter your first name">
+        <div class="error-msg">Please enter your first name.</div>
+      </div>
+      <div class="field" id="field-last">
+        <label>Last Name<span class="req">*</span></label>
+        <input type="text" id="lastName" placeholder="Enter your last name">
+        <div class="error-msg">Please enter your last name.</div>
+      </div>
+      <div class="field" id="field-phone">
+        <label>Mobile or Landline Number<span class="req">*</span></label>
+        <input type="tel" id="phone" placeholder="012-345 6789" maxlength="13">
+        <div class="hint">Malaysian format, e.g. 012-345 6789 (mobile) or 03-1234 5678 (landline)</div>
+        <div class="error-msg" id="phoneError">Please enter a valid Malaysian mobile or landline number.</div>
+      </div>
+      <div class="field" id="field-email">
+        <label>Email ID<span class="req">*</span></label>
+        <input type="email" id="email" placeholder="your@email.com">
+        <div class="error-msg">Please enter a valid email address.</div>
+      </div>
+      <div class="field" id="field-message">
+        <label>Message<span class="req">*</span></label>
+        <textarea id="message" placeholder="Type your message here"></textarea>
+        <div class="error-msg">Please enter a message.</div>
+      </div>
+
+      <button type="submit" class="submit" id="submitBtn">Submit</button>
+    </form>
+
+    <div class="success" id="successMsg">
+      <h3>Thank you!</h3>
+      <p>Your message has been received. We'll be in touch soon.</p>
+    </div>
+  </div>
+</div>
+
+<script>
+const phoneInput = document.querySelector("#phone");
+
+// Format as the user types: Malaysian mobile (01X-XXX XXXX / 01X-XXXX XXXX)
+// or landline (0X-XXX XXXX / 0X-XXXX XXXX). Accepts an optional +60/60 prefix.
+phoneInput.addEventListener('input', function(){
+  let digits = phoneInput.value.replace(/\D/g,'');
+
+  // Normalize a leading country code (60) to a local leading 0
+  if(digits.startsWith('60')) digits = '0' + digits.slice(2);
+  if(digits.length && !digits.startsWith('0')) digits = '0' + digits;
+  digits = digits.slice(0, 11); // max local length
+
+  const isMobile = digits.startsWith('01');
+  const prefixLen = isMobile ? 3 : 2; // 01X vs 0X
+  const prefix = digits.slice(0, prefixLen);
+  const rest = digits.slice(prefixLen);
+
+  let formatted = prefix;
+  if(rest.length > 0){
+    formatted += '-' + rest.slice(0,3);
+    if(rest.length > 3) formatted += (rest.length > 7 ? ' ' + rest.slice(3,7) : ' ' + rest.slice(3));
+    if(rest.length > 7) formatted += rest.slice(7);
+  }
+  phoneInput.value = formatted;
+});
+
+function normalizePhone(raw){
+  let digits = raw.replace(/\D/g,'');
+  if(digits.startsWith('60')) digits = '0' + digits.slice(2);
+  if(digits.length && !digits.startsWith('0')) digits = '0' + digits;
+  return digits;
+}
+
+function isValidMalaysianPhone(raw){
+  const n = normalizePhone(raw);
+  const mobileRegex = /^01[0-46-9]\d{7,8}$/;   // e.g. 012-345 6789 or 011-1234 5678
+  const landlineRegex = /^0[3-9]\d{7,8}$/;      // e.g. 03-1234 5678
+  return mobileRegex.test(n) || landlineRegex.test(n);
+}
+
+function toDisplayE164(raw){
+  const n = normalizePhone(raw); // starts with 0
+  return '+60' + n.slice(1);
+}
+
+function setInvalid(fieldId, invalid){
+  const el = document.getElementById(fieldId);
+  if(invalid) el.classList.add('invalid');
+  else el.classList.remove('invalid');
+}
+
+function validEmail(v){
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+}
+
+document.getElementById('joinForm').addEventListener('submit', async function(e){
+  e.preventDefault();
+  const firstName = document.getElementById('firstName').value.trim();
+  const lastName = document.getElementById('lastName').value.trim();
+  const email = document.getElementById('email').value.trim();
+  const message = document.getElementById('message').value.trim();
+
+  let ok = true;
+
+  setInvalid('field-first', !firstName);
+  if(!firstName) ok = false;
+
+  setInvalid('field-last', !lastName);
+  if(!lastName) ok = false;
+
+  const phoneValid = phoneInput.value.trim() !== "" && isValidMalaysianPhone(phoneInput.value);
+  setInvalid('field-phone', !phoneValid);
+  if(!phoneValid) ok = false;
+
+  setInvalid('field-email', !validEmail(email));
+  if(!validEmail(email)) ok = false;
+
+  setInvalid('field-message', !message);
+  if(!message) ok = false;
+
+  if(!ok) return;
+
+  const submitBtn = document.getElementById('submitBtn');
+  submitBtn.disabled = true;
+  submitBtn.textContent = 'Submitting…';
+
+  const submission = {
+    firstName, lastName,
+    phone: toDisplayE164(phoneInput.value), // stored as +60XXXXXXXXX
+    email, message,
+    submittedAt: new Date().toISOString()
+  };
+
+  const SHEET_ENDPOINT = "https://script.google.com/macros/s/AKfycbw57C8gymtuqQZB_pGii-0SI7KYzrcWxWzkS4OPlZCeVwr9rjI8gjHKa0kp8-pRlO61/exec";
+
+  try{
+    const response = await fetch(SHEET_ENDPOINT, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=utf-8" }, // avoids CORS preflight with Apps Script
+      body: JSON.stringify(submission)
+    });
+    if(!response.ok) throw new Error("Request failed with status " + response.status);
+    document.getElementById('joinForm').style.display = 'none';
+    document.getElementById('successMsg').style.display = 'block';
+  }catch(err){
+    console.error('Submission error:', err);
+    submitBtn.disabled = false;
+    submitBtn.textContent = 'Submit';
+    alert('Something went wrong saving your response. Please try again.');
+  }
+});
+
+</script>
+</body>
+</html>
